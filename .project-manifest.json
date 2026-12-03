@@ -1,0 +1,515 @@
+{
+  "name": "对白刻度",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "channels",
+      "paths": [
+        "domain/channels.js"
+      ],
+      "responsibility": "提供 sampleOffset、channelLabel 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/energy.js",
+        "domain/waveform.js",
+        "ui/reading.js"
+      ]
+    },
+    {
+      "id": "chunks",
+      "paths": [
+        "domain/chunks.js"
+      ],
+      "responsibility": "提供 label、chunks 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/decode.js"
+      ]
+    },
+    {
+      "id": "decibels",
+      "paths": [
+        "domain/decibels.js"
+      ],
+      "responsibility": "提供 amplitude、level、rmsLevel 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/gain.js",
+        "domain/gate.js",
+        "domain/measurement.js",
+        "domain/peak.js"
+      ]
+    },
+    {
+      "id": "decode",
+      "paths": [
+        "domain/decode.js"
+      ],
+      "responsibility": "提供 decode 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js",
+        "ui/files.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "energy",
+      "paths": [
+        "domain/energy.js"
+      ],
+      "responsibility": "提供 sumSquares 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/gate.js"
+      ]
+    },
+    {
+      "id": "format",
+      "paths": [
+        "domain/format.js"
+      ],
+      "responsibility": "提供 format 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/decode.js"
+      ]
+    },
+    {
+      "id": "gain",
+      "paths": [
+        "domain/gain.js"
+      ],
+      "responsibility": "提供 gain 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "gate",
+      "paths": [
+        "domain/gate.js"
+      ],
+      "responsibility": "提供 gate 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "measurement",
+      "paths": [
+        "domain/measurement.js"
+      ],
+      "responsibility": "提供 measurement 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "peak",
+      "paths": [
+        "domain/peak.js"
+      ],
+      "responsibility": "提供 peak 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "project",
+      "paths": [
+        "domain/project.js"
+      ],
+      "responsibility": "提供 calibrate 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "quantize",
+      "paths": [
+        "domain/quantize.js"
+      ],
+      "responsibility": "提供 pcm16 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/wave.js"
+      ]
+    },
+    {
+      "id": "regions",
+      "paths": [
+        "domain/regions.js"
+      ],
+      "responsibility": "提供 parseRegions 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "render",
+      "paths": [
+        "domain/render.js"
+      ],
+      "responsibility": "提供 render 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "report",
+      "paths": [
+        "domain/report.js"
+      ],
+      "responsibility": "提供 report 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "sample-meta",
+      "paths": [
+        "domain/sample-meta.js"
+      ],
+      "responsibility": "提供 seconds、boundary 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/regions.js",
+        "domain/report.js"
+      ]
+    },
+    {
+      "id": "settings",
+      "paths": [
+        "domain/settings.js"
+      ],
+      "responsibility": "提供 settings 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "wave",
+      "paths": [
+        "domain/wave.js"
+      ],
+      "responsibility": "提供 wave 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js",
+        "ui/listen.js"
+      ]
+    },
+    {
+      "id": "waveform",
+      "paths": [
+        "domain/waveform.js"
+      ],
+      "responsibility": "提供 envelope 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/traces.js"
+      ]
+    },
+    {
+      "id": "windows",
+      "paths": [
+        "domain/windows.js"
+      ],
+      "responsibility": "提供 windows 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "main",
+      "paths": [
+        "main.js"
+      ],
+      "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
+      "consumers": []
+    },
+    {
+      "id": "ui-elements",
+      "paths": [
+        "ui/elements.js"
+      ],
+      "responsibility": "提供 element、definitionList 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/reading.js"
+      ]
+    },
+    {
+      "id": "ui-files",
+      "paths": [
+        "ui/files.js"
+      ],
+      "responsibility": "提供 readWav、exportWave、exportReport 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-listen",
+      "paths": [
+        "ui/listen.js"
+      ],
+      "responsibility": "提供 setSource、sourceAudio、clearSource 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-notice",
+      "paths": [
+        "ui/notice.js"
+      ],
+      "responsibility": "提供 show、handle 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-numbers",
+      "paths": [
+        "ui/numbers.js"
+      ],
+      "responsibility": "提供 bounded 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/parameters.js"
+      ]
+    },
+    {
+      "id": "ui-parameters",
+      "paths": [
+        "ui/parameters.js"
+      ],
+      "responsibility": "提供 parameters 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-reading",
+      "paths": [
+        "ui/reading.js"
+      ],
+      "responsibility": "提供 reading 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-save",
+      "paths": [
+        "ui/save.js"
+      ],
+      "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/files.js"
+      ]
+    },
+    {
+      "id": "ui-traces",
+      "paths": [
+        "ui/traces.js"
+      ],
+      "responsibility": "提供 traces 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "decode",
+      "name": "读取节目源",
+      "entry": "main.js",
+      "module_ids": [
+        "decode",
+        "chunks",
+        "format",
+        "channels"
+      ],
+      "steps": [
+        "按 RIFF 分块识别双通道 PCM，取回采样帧和样本率。",
+        "有效双声道节目保留声道位置及采样时基。"
+      ],
+      "success": "有效双声道节目保留声道位置及采样时基。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- decode"
+    },
+    {
+      "id": "union",
+      "name": "重叠对白区间合并",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "regions",
+        "windows",
+        "measurement"
+      ],
+      "steps": [
+        "把以秒标注的重叠对白选段并到同一节目时基，再计算测量窗口。",
+        "重叠段只测量一次。"
+      ],
+      "success": "重叠段只测量一次。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- union"
+    },
+    {
+      "id": "rejection",
+      "name": "无效时间范围",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "regions",
+        "sample-meta"
+      ],
+      "steps": [
+        "使用输入文件的帧幅长解析用户时间区间，并验证选段。",
+        "越过文件结尾的区间被拒绝。"
+      ],
+      "success": "越过文件结尾的区间被拒绝。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- rejection"
+    },
+    {
+      "id": "silence",
+      "name": "低能窗口排除",
+      "entry": "main.js",
+      "module_ids": [
+        "measurement",
+        "windows",
+        "gate",
+        "energy"
+      ],
+      "steps": [
+        "先求窗口样本能量，再按门限保留对白测量窗。",
+        "全部落在门限以下时提示无有效对白。"
+      ],
+      "success": "全部落在门限以下时提示无有效对白。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- silence"
+    },
+    {
+      "id": "target",
+      "name": "按对白目标校准",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "measurement",
+        "gain",
+        "render"
+      ],
+      "steps": [
+        "保留门限后的窗口，求共享增益并渲染整个节目。",
+        "峰值允许时，校准后的目标误差接近零。"
+      ],
+      "success": "峰值允许时，校准后的目标误差接近零。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- target"
+    },
+    {
+      "id": "ceiling",
+      "name": "峰值限制共享增益",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "gain",
+        "peak",
+        "render"
+      ],
+      "steps": [
+        "用完整节目样本峰压低可用增益，再回测对白目标。",
+        "对白以外的瞬间峰值也会触发上限。"
+      ],
+      "success": "对白以外的瞬间峰值也会触发上限。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- ceiling"
+    },
+    {
+      "id": "unity",
+      "name": "统一增益维护平衡",
+      "entry": "main.js",
+      "module_ids": [
+        "render",
+        "gain",
+        "quantize",
+        "channels"
+      ],
+      "steps": [
+        "对原节目所有声道应用一次增益并量化。",
+        "同一帧左右声道按相同标量变换。"
+      ],
+      "success": "同一帧左右声道按相同标量变换。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- unity"
+    },
+    {
+      "id": "waveform",
+      "name": "波形窗口读数",
+      "entry": "main.js",
+      "module_ids": [
+        "waveform",
+        "sample-meta",
+        "channels"
+      ],
+      "steps": [
+        "按连续帧块取得双声道的波形范围，保留区段边缘。",
+        "短脉冲在缩略图对应的帧桶仍有峰值。"
+      ],
+      "success": "短脉冲在缩略图对应的帧桶仍有峰值。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- waveform"
+    },
+    {
+      "id": "export",
+      "name": "成品与报告",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "report",
+        "render",
+        "wave"
+      ],
+      "steps": [
+        "将同一处理结果交给 WAV 写入和报告序列化。",
+        "导出 PCM 保持采样时基，报告与成品峰值一致。"
+      ],
+      "success": "导出 PCM 保持采样时基，报告与成品峰值一致。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- export"
+    },
+    {
+      "id": "truncated",
+      "name": "拒绝截断输入",
+      "entry": "main.js",
+      "module_ids": [
+        "decode",
+        "chunks",
+        "format"
+      ],
+      "steps": [
+        "先读取块边界，再解析 PCM 格式和实际数据。",
+        "末尾样本不全时拒绝文件。"
+      ],
+      "success": "末尾样本不全时拒绝文件。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- truncated"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "读取节目源",
+      "重叠对白区间合并",
+      "无效时间范围",
+      "低能窗口排除",
+      "按对白目标校准",
+      "峰值限制共享增益",
+      "统一增益维护平衡",
+      "波形窗口读数",
+      "成品与报告",
+      "拒绝截断输入"
+    ]
+  }
+}

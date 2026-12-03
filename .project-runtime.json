@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22 + modern browser",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "decode",
+      "command": "npm run check -- decode"
+    },
+    {
+      "workflow_id": "union",
+      "command": "npm run check -- union"
+    },
+    {
+      "workflow_id": "rejection",
+      "command": "npm run check -- rejection"
+    },
+    {
+      "workflow_id": "silence",
+      "command": "npm run check -- silence"
+    },
+    {
+      "workflow_id": "target",
+      "command": "npm run check -- target"
+    },
+    {
+      "workflow_id": "ceiling",
+      "command": "npm run check -- ceiling"
+    },
+    {
+      "workflow_id": "unity",
+      "command": "npm run check -- unity"
+    },
+    {
+      "workflow_id": "waveform",
+      "command": "npm run check -- waveform"
+    },
+    {
+      "workflow_id": "export",
+      "command": "npm run check -- export"
+    },
+    {
+      "workflow_id": "truncated",
+      "command": "npm run check -- truncated"
+    }
+  ]
+}
