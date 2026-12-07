@@ -1,0 +1,14 @@
+{
+  "decisions": [
+    {
+      "id": "S1",
+      "action": "confirm",
+      "frame": 4000,
+      "multiplier": 1
+    },
+    {
+      "id": "S2",
+      "action": "skip"
+    }
+  ]
+}

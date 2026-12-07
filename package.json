@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:migrate": "node tools/migrate-check.js",
+    "migrate": "node tools/migrate.js",
+    "demo:migrate": "node tools/migrate-demo.js"
   }
 }

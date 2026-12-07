@@ -1,0 +1,32 @@
+{
+  "decisions": [
+    {
+      "id": "S1",
+      "action": "confirm",
+      "frame": 4000,
+      "multiplier": 1,
+      "source": "auto"
+    },
+    {
+      "id": "S2",
+      "action": "confirm",
+      "frame": 9000,
+      "multiplier": 1.25,
+      "source": "auto"
+    },
+    {
+      "id": "S3",
+      "action": "confirm",
+      "frame": 16000,
+      "multiplier": 1,
+      "source": "auto"
+    },
+    {
+      "id": "S4",
+      "action": "confirm",
+      "frame": 22000,
+      "multiplier": 1.5,
+      "source": "auto"
+    }
+  ]
+}

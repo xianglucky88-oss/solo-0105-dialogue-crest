@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {calibrate} from '../domain/project.js';
 import {demo} from '../domain/demo.js';
 import {decode} from '../domain/decode.js';
@@ -17,6 +18,11 @@ const checks={
   waveform(){const result=run();const columns=envelope(result.output,100);assert.equal(columns.length,100);assert.ok(columns[88].high>0.8);assert.ok(result.report.records.every(r=>r.end>r.start));},
   export(){const {wav,report}=run();const data=decode(wav);assert.equal(data.frames,80000);assert.equal(report.schema,'dialogue-crest/1');assert.equal(report.peak.channel,0);assert.ok(Math.abs(report.peak.seconds-4.4)<1e-9);},
   truncated(){const invalid=wave(demo()).slice(0,48);assert.throws(()=>decode(invalid),/长度无效/);assert.equal(run().output.frames,80000);},
+  migration(){
+    const script=new URL('./migrate-check.js',import.meta.url).pathname;
+    const result=spawnSync(process.execPath,[script],{stdio:'inherit'});
+    if(result.status!==0)throw new Error('迁移流程检查未通过。');
+  },
 };
 
 const ids=process.argv.length>2?process.argv.slice(2):Object.keys(checks);

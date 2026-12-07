@@ -1,0 +1,63 @@
+{
+  "schema": "dialogue-migration-order/1",
+  "resolution": 1e-9,
+  "gateFloor": -34,
+  "sentences": [
+    {
+      "id": "S1",
+      "oldStart": 2000,
+      "frames": 2000,
+      "candidates": [
+        1000,
+        4000,
+        30000,
+        50000
+      ],
+      "multiplier": 1,
+      "gain": 1,
+      "tolerance": 0.001
+    },
+    {
+      "id": "S2",
+      "oldStart": 10000,
+      "frames": 3200,
+      "candidates": [
+        9000,
+        4000,
+        40000
+      ],
+      "multiplier": 1.25,
+      "gain": 0.8,
+      "tolerance": 0.001
+    },
+    {
+      "id": "S3",
+      "oldStart": 20000,
+      "frames": 2400,
+      "candidates": [
+        16000,
+        12000,
+        48000
+      ],
+      "multiplier": 1,
+      "gain": 1.1,
+      "tolerance": 0.001
+    },
+    {
+      "id": "S4",
+      "oldStart": 30000,
+      "frames": 1600,
+      "candidates": [
+        22000,
+        26000,
+        56000
+      ],
+      "multiplier": 1.5,
+      "gain": 0.9,
+      "tolerance": 0.001
+    }
+  ],
+  "old": "old-program.wav",
+  "film": "edited-cut.wav",
+  "note": "示例工单：candidates 为新片候选首帧（帧坐标）；multiplier 为时长倍率；gain 为各声道共同正增益；tolerance 为满幅归一化 MSE 容限；resolution 为分辨差 ε。"
+}

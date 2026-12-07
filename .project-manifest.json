@@ -317,6 +317,103 @@
       "consumers": [
         "main.js"
       ]
+    },
+    {
+      "id": "migrate-synth",
+      "paths": [
+        "domain/migrate-synth.js"
+      ],
+      "responsibility": "提供 roundHalfUp、segmentLength、synthesizeSegment、meanSquaredError、sliceFrames 所定义的迁移合成与满幅归一化 MSE 规则。",
+      "consumers": [
+        "domain/migrate-plan.js",
+        "domain/migration.js",
+        "ui/migration.js",
+        "tools/migrate-check.js"
+      ]
+    },
+    {
+      "id": "migrate-order",
+      "paths": [
+        "domain/migrate-order.js"
+      ],
+      "responsibility": "提供 normalizeOrder、normalizeSentences、normalizeDecisions、assertSameFormat 所定义的工单、旧句身份与人工决定校验。",
+      "consumers": [
+        "domain/migration.js",
+        "ui/migration.js",
+        "tools/migrate-check.js"
+      ]
+    },
+    {
+      "id": "migrate-plan",
+      "paths": [
+        "domain/migrate-plan.js"
+      ],
+      "responsibility": "提供 buildRows、analyzeRows 所定义的最大搬成句数 DP、分辨差带投影与同区间一致自动裁决。",
+      "consumers": [
+        "domain/migration.js",
+        "domain/migrate.js",
+        "tools/migrate-check.js"
+      ]
+    },
+    {
+      "id": "migrate-windows",
+      "paths": [
+        "domain/migrate-windows.js"
+      ],
+      "responsibility": "提供 measureRegions、summarizeRecords 所定义的从各句首帧独立划窗与新片门限汇总。",
+      "consumers": [
+        "domain/migration.js"
+      ]
+    },
+    {
+      "id": "migrate-wav",
+      "paths": [
+        "domain/migrate-wav.js"
+      ],
+      "responsibility": "提供 readPcm16、writePcm16 所定义的同采样率同声道 PCM16 WAV 读写。",
+      "consumers": [
+        "domain/migration.js",
+        "domain/migrate.js",
+        "tools/migrate.js",
+        "tools/migrate-fixtures.js"
+      ]
+    },
+    {
+      "id": "migrate-fixture",
+      "paths": [
+        "domain/migrate-fixture.js"
+      ],
+      "responsibility": "提供 buildMainFixture、buildTieFixture 所定义的浏览器与 Node 共用合成迁移夹具。",
+      "consumers": [
+        "ui/migration.js",
+        "tools/migrate-fixtures.js",
+        "tools/migrate-demo.js",
+        "tools/migrate-check.js"
+      ]
+    },
+    {
+      "id": "migration",
+      "paths": [
+        "domain/migration.js",
+        "domain/migrate.js"
+      ],
+      "responsibility": "提供 runMigration 所定义的迁移总编排、成品 WAV 交付、过门与新片原声校准报告（schema dialogue-migration/1）。",
+      "consumers": [
+        "tools/migrate.js",
+        "ui/migration.js",
+        "tools/migrate-demo.js",
+        "tools/migrate-check.js"
+      ]
+    },
+    {
+      "id": "ui-migration",
+      "paths": [
+        "ui/migration.js"
+      ],
+      "responsibility": "提供 initMigration 所定义的候选试听、确认/跳过（作用于原句身份）、固定决定重算与成品下载工作台。",
+      "consumers": [
+        "main.js"
+      ]
     }
   ],
   "workflows": [
@@ -496,6 +593,31 @@
       "success": "末尾样本不全时拒绝文件。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- truncated"
+    },
+    {
+      "id": "migration",
+      "name": "对白取样迁移到剪辑版 WAV",
+      "entry": "tools/migrate.js",
+      "module_ids": [
+        "migration",
+        "migrate-synth",
+        "migrate-order",
+        "migrate-plan",
+        "migrate-windows",
+        "migrate-wav",
+        "ui-migration"
+      ],
+      "steps": [
+        "校验旧片与剪辑版同采样率同声道，旧句身份唯一、按帧排序且不重叠。",
+        "按四舍五入长度与倍率线性重读旧样（越末沿用末样、同声道同增益），以满幅归一化 MSE 比较候选首帧。",
+        "在完整落片、每句至多一次、依旧序不重叠约束下先最大化搬成句数再最小化总声差。",
+        "分辨差带内最优安排若对某句投影到同一区间则自动迁移；人工确认/跳过固定后重算。",
+        "仅用已确定新片原声从各句首帧独立划窗校准并按新片门限过窗；无已确定取样则停交。",
+        "以同一新片为基底覆写已确定区间并导出同格式 PCM16 WAV 与 dialogue-migration/1 报告。"
+      ],
+      "success": "9 组迁移规则检查全部通过，CLI 端到端产出 migrated.wav 与报告，歧义且无确定句时退出码 2 停交。",
+      "failure": "在流程校验中发现迁移裁决、合成样点、长度取整、不重叠约束或交付纪律与规格出现偏差。",
+      "verification": "npm run check:migrate"
     }
   ],
   "complexity": {
@@ -509,7 +631,13 @@
       "统一增益维护平衡",
       "波形窗口读数",
       "成品与报告",
-      "拒绝截断输入"
+      "拒绝截断输入",
+      "工单解析与旧句身份校验",
+      "倍率线性重读与满幅归一化 MSE",
+      "最大句数与分辨差一致自动裁决",
+      "人工确认/跳过固定后重算",
+      "已确定新片原声独立划窗与门限过窗",
+      "无确定取样停交与迁移 WAV 交付"
     ]
   }
 }
