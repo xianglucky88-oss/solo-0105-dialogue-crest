@@ -4,6 +4,7 @@ import {demo} from '../domain/demo.js';
 import {decode} from '../domain/decode.js';
 import {wave} from '../domain/wave.js';
 import {envelope} from '../domain/waveform.js';
+import {runRecoverChecks} from './recover-check.js';
 const prefs={floor:-34,target:-18,ceiling:-1}, text='0.50, 2.25\n2.50, 4.15';
 const run=(rules=prefs,regions=text,audio=demo())=>calibrate(audio,regions,rules);
 const checks={
@@ -17,6 +18,7 @@ const checks={
   waveform(){const result=run();const columns=envelope(result.output,100);assert.equal(columns.length,100);assert.ok(columns[88].high>0.8);assert.ok(result.report.records.every(r=>r.end>r.start));},
   export(){const {wav,report}=run();const data=decode(wav);assert.equal(data.frames,80000);assert.equal(report.schema,'dialogue-crest/1');assert.equal(report.peak.channel,0);assert.ok(Math.abs(report.peak.seconds-4.4)<1e-9);},
   truncated(){const invalid=wave(demo()).slice(0,48);assert.throws(()=>decode(invalid),/长度无效/);assert.equal(run().output.frames,80000);},
+  recover(){runRecoverChecks();},
 };
 
 const ids=process.argv.length>2?process.argv.slice(2):Object.keys(checks);

@@ -1,0 +1,73 @@
+{
+  "rate": 16000,
+  "frames": 96000,
+  "threshold": 2048,
+  "initialPeak": 0,
+  "spike": {
+    "frame": 70400,
+    "channel": 0,
+    "value": 28160
+  },
+  "trap": {
+    "ambiguousFrame": 1000,
+    "expectedLeft": 12800,
+    "decoy": 0,
+    "resolvingFrame": 1001
+  },
+  "badSegment": {
+    "start": 44640,
+    "end": 47840
+  },
+  "anchors": [
+    {
+      "frame": 9000,
+      "channel": 0,
+      "value": 4416
+    },
+    {
+      "frame": 9000,
+      "channel": 1,
+      "value": 3520
+    },
+    {
+      "frame": 20000,
+      "channel": 0,
+      "value": 16000
+    },
+    {
+      "frame": 20000,
+      "channel": 1,
+      "value": -16000
+    },
+    {
+      "frame": 42000,
+      "channel": 0,
+      "value": 832
+    },
+    {
+      "frame": 42000,
+      "channel": 1,
+      "value": 640
+    },
+    {
+      "frame": 49000,
+      "channel": 0,
+      "value": -12800
+    },
+    {
+      "frame": 49000,
+      "channel": 1,
+      "value": 12800
+    },
+    {
+      "frame": 50000,
+      "channel": 0,
+      "value": 704
+    },
+    {
+      "frame": 50000,
+      "channel": 1,
+      "value": 576
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+{
+  "schema": "recorder-delivery/1",
+  "createdAt": "2026-12-07T19:16:05.539Z",
+  "recovery": {
+    "schema": "recorder-recovery/1",
+    "verdict": "deliver",
+    "reason": "坏段外样流在全部相容解释上一致，坏段原位写零，准予交件。",
+    "rate": 16000,
+    "channels": 2,
+    "frames": 96000,
+    "tierRule": {
+      "threshold": 2048,
+      "initialPeak": 0,
+      "initialTier": "low",
+      "rule": "每帧共享高低档由前一帧双路最大绝对原码决定；max|x| >= threshold 为高（等于算高）；帧 0 用初始峰档。"
+    },
+    "earliestFrame": null,
+    "earliestSeconds": null,
+    "divergence": null,
+    "badSegments": [
+      {
+        "id": "drop-bad",
+        "start": 44640,
+        "end": 47840,
+        "startSeconds": 2.79,
+        "endSeconds": 2.99
+      }
+    ],
+    "badFrameCount": 3200,
+    "segments": [
+      {
+        "id": "rec-a",
+        "index": 0,
+        "start": 0,
+        "end": 12000,
+        "startSeconds": 0,
+        "endSeconds": 0.75,
+        "bad": false,
+        "silenceAllowed": false,
+        "candidateTableIds": [
+          "table-rec-a-decoy",
+          "table-rec-a-true"
+        ],
+        "viableTableIds": [
+          "table-rec-a-true"
+        ]
+      },
+      {
+        "id": "rec-b",
+        "index": 1,
+        "start": 12000,
+        "end": 40000,
+        "startSeconds": 0.75,
+        "endSeconds": 2.5,
+        "bad": false,
+        "silenceAllowed": false,
+        "candidateTableIds": [
+          "table-rec-b-decoy",
+          "table-rec-b-true"
+        ],
+        "viableTableIds": [
+          "table-rec-b-true"
+        ]
+      },
+      {
+        "id": "rec-c",
+        "index": 2,
+        "start": 40000,
+        "end": 44640,
+        "startSeconds": 2.5,
+        "endSeconds": 2.79,
+        "bad": false,
+        "silenceAllowed": false,
+        "candidateTableIds": [
+          "table-rec-c-decoy",
+          "table-rec-c-true"
+        ],
+        "viableTableIds": [
+          "table-rec-c-true"
+        ]
+      },
+      {
+        "id": "drop-bad",
+        "index": 3,
+        "start": 44640,
+        "end": 47840,
+        "startSeconds": 2.79,
+        "endSeconds": 2.99,
+        "bad": true,
+        "silenceAllowed": true,
+        "candidateTableIds": [],
+        "viableTableIds": []
+      },
+      {
+        "id": "rec-d",
+        "index": 4,
+        "start": 47840,
+        "end": 96000,
+        "startSeconds": 2.99,
+        "endSeconds": 6,
+        "bad": false,
+        "silenceAllowed": false,
+        "candidateTableIds": [
+          "table-rec-d-decoy",
+          "table-rec-d-true"
+        ],
+        "viableTableIds": [
+          "table-rec-d-true"
+        ]
+      }
+    ],
+    "bypassCount": 10
+  },
+  "calibration": {
+    "schema": "dialogue-crest/2",
+    "rate": 16000,
+    "channels": 2,
+    "frames": 96000,
+    "rules": {
+      "floor": -34,
+      "target": -18,
+      "ceiling": -1
+    },
+    "timeline": {
+      "windowSeconds": 0.1,
+      "minCoverage": 0.8,
+      "regions": [
+        {
+          "start": 8000,
+          "end": 36000,
+          "startSeconds": 0.5,
+          "endSeconds": 2.25
+        },
+        {
+          "start": 40000,
+          "end": 66400,
+          "startSeconds": 2.5,
+          "endSeconds": 4.15
+        }
+      ]
+    },
+    "windows": [
+      {
+        "start": 8000,
+        "end": 9600,
+        "startSeconds": 0.5,
+        "endSeconds": 0.6,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -23.6513,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 9600,
+        "end": 11200,
+        "startSeconds": 0.6,
+        "endSeconds": 0.7,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -23.179,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 11200,
+        "end": 12800,
+        "startSeconds": 0.7,
+        "endSeconds": 0.8,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -26.6209,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 12800,
+        "end": 14400,
+        "startSeconds": 0.8,
+        "endSeconds": 0.9,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -21.9608,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 14400,
+        "end": 16000,
+        "startSeconds": 0.9,
+        "endSeconds": 1,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.1115,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 16000,
+        "end": 17600,
+        "startSeconds": 1,
+        "endSeconds": 1.1,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.7764,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 17600,
+        "end": 19200,
+        "startSeconds": 1.1,
+        "endSeconds": 1.2,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -24.1928,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 19200,
+        "end": 20800,
+        "startSeconds": 1.2,
+        "endSeconds": 1.3,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -25.1866,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 20800,
+        "end": 22400,
+        "startSeconds": 1.3,
+        "endSeconds": 1.4,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.2104,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 22400,
+        "end": 24000,
+        "startSeconds": 1.4,
+        "endSeconds": 1.5,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.5588,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 24000,
+        "end": 25600,
+        "startSeconds": 1.5,
+        "endSeconds": 1.6,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.2084,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 25600,
+        "end": 27200,
+        "startSeconds": 1.6,
+        "endSeconds": 1.7,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -25.4095,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 27200,
+        "end": 28800,
+        "startSeconds": 1.7,
+        "endSeconds": 1.8,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -24.1881,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 28800,
+        "end": 30400,
+        "startSeconds": 1.8,
+        "endSeconds": 1.9,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.7804,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 30400,
+        "end": 32000,
+        "startSeconds": 1.9,
+        "endSeconds": 2,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.1091,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 32000,
+        "end": 33600,
+        "startSeconds": 2,
+        "endSeconds": 2.1,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -21.9603,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 33600,
+        "end": 35200,
+        "startSeconds": 2.1,
+        "endSeconds": 2.2,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -28.1874,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 35200,
+        "end": 36000,
+        "startSeconds": 2.2,
+        "endSeconds": 2.25,
+        "frames": 800,
+        "goodFrames": 800,
+        "coverage": 1,
+        "dB": -45.6499,
+        "coverageAccepted": true,
+        "energyAccepted": false,
+        "accepted": false
+      },
+      {
+        "start": 40000,
+        "end": 41600,
+        "startSeconds": 2.5,
+        "endSeconds": 2.6,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.0444,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 41600,
+        "end": 43200,
+        "startSeconds": 2.6,
+        "endSeconds": 2.7,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.4481,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 43200,
+        "end": 44800,
+        "startSeconds": 2.7,
+        "endSeconds": 2.8,
+        "frames": 1600,
+        "goodFrames": 1440,
+        "coverage": 0.9,
+        "dB": -22.5789,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 44800,
+        "end": 46400,
+        "startSeconds": 2.8,
+        "endSeconds": 2.9,
+        "frames": 1600,
+        "goodFrames": 0,
+        "coverage": 0,
+        "dB": null,
+        "coverageAccepted": false,
+        "energyAccepted": false,
+        "accepted": false
+      },
+      {
+        "start": 46400,
+        "end": 48000,
+        "startSeconds": 2.9,
+        "endSeconds": 3,
+        "frames": 1600,
+        "goodFrames": 160,
+        "coverage": 0.1,
+        "dB": -21.8113,
+        "coverageAccepted": false,
+        "energyAccepted": true,
+        "accepted": false
+      },
+      {
+        "start": 48000,
+        "end": 49600,
+        "startSeconds": 3,
+        "endSeconds": 3.1,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.3912,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 49600,
+        "end": 51200,
+        "startSeconds": 3.1,
+        "endSeconds": 3.2,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.444,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 51200,
+        "end": 52800,
+        "startSeconds": 3.2,
+        "endSeconds": 3.3,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.0425,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 52800,
+        "end": 54400,
+        "startSeconds": 3.3,
+        "endSeconds": 3.4,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -26.0388,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 54400,
+        "end": 56000,
+        "startSeconds": 3.4,
+        "endSeconds": 3.5,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -23.647,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 56000,
+        "end": 57600,
+        "startSeconds": 3.5,
+        "endSeconds": 3.6,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -23.1821,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 57600,
+        "end": 59200,
+        "startSeconds": 3.6,
+        "endSeconds": 3.7,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -26.6157,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 59200,
+        "end": 60800,
+        "startSeconds": 3.7,
+        "endSeconds": 3.8,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -21.9615,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 60800,
+        "end": 62400,
+        "startSeconds": 3.8,
+        "endSeconds": 3.9,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -27.1149,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 62400,
+        "end": 64000,
+        "startSeconds": 3.9,
+        "endSeconds": 4,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -22.7734,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 64000,
+        "end": 65600,
+        "startSeconds": 4,
+        "endSeconds": 4.1,
+        "frames": 1600,
+        "goodFrames": 1600,
+        "coverage": 1,
+        "dB": -24.1967,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      },
+      {
+        "start": 65600,
+        "end": 66400,
+        "startSeconds": 4.1,
+        "endSeconds": 4.15,
+        "frames": 800,
+        "goodFrames": 800,
+        "coverage": 1,
+        "dB": -28.1635,
+        "coverageAccepted": true,
+        "energyAccepted": true,
+        "accepted": true
+      }
+    ],
+    "gate": {
+      "floorDb": -34,
+      "totalWindows": 35,
+      "acceptedWindows": 32,
+      "coverageRejectedWindows": 2,
+      "energyRejectedWindows": 1
+    },
+    "original": {
+      "dB": -23.96282329642203,
+      "accepted": 32,
+      "frames": 50400
+    },
+    "gain": {
+      "wanted": 5.96282329642203,
+      "limit": 0.31619378597350956,
+      "applied": 0.31619378597350956,
+      "scale": 1.0370738636363637,
+      "limited": true
+    },
+    "recoveredPeak": {
+      "value": 0.859375,
+      "dB": -1.3163456897928663,
+      "frame": 70400,
+      "channel": 0,
+      "seconds": 4.4,
+      "channelLabel": "左声道"
+    },
+    "output": {
+      "dB": -23.646624209345717
+    },
+    "peak": {
+      "value": 0.8912353515625,
+      "dB": -1.0001519038193567,
+      "frame": 70400,
+      "channel": 0,
+      "seconds": 4.4,
+      "channelLabel": "左声道"
+    },
+    "delivery": {
+      "encoding": "PCM16",
+      "byteLength": 384044,
+      "sampleCount": 192000,
+      "matchesDecodedPeak": true
+    }
+  },
+  "artifacts": {
+    "recoveredWav": "recorder.recovered.wav",
+    "deliveryWav": "recorder.delivery.wav",
+    "reportJson": "recorder.report.json"
+  }
+}

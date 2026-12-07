@@ -6,6 +6,7 @@ import {sourceAudio,setSource,clearSource} from './ui/listen.js';
 import {reading} from './ui/reading.js';
 import {parameters} from './ui/parameters.js';
 import {handle,show} from './ui/notice.js';
+import {initRecovery} from './ui/recovery.js';
 const $=id=>document.getElementById(id), form=$('measure'), notice=$('notice');
 let audio, result;
 function clearResult(){
@@ -22,3 +23,4 @@ form.onsubmit=handle(notice,e=>{
   $('wav').disabled=$('json').disabled=false; show(notice,result.report.gain.limited?'全节目样本峰限制了增益。':'已完成校准。');
 });
 $('wav').onclick=()=>exportWave(result);$('json').onclick=()=>exportReport(result);$('sample').click();
+initRecovery();

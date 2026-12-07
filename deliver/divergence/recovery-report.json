@@ -1,0 +1,58 @@
+{
+  "schema": "recorder-recovery/1",
+  "verdict": "divergence",
+  "reason": "坏段外第 0 帧（0.000000 秒）存在互不相容的多个原样解释，按工单停交。",
+  "rate": 8000,
+  "channels": 2,
+  "frames": 3,
+  "tierRule": {
+    "threshold": 100,
+    "initialPeak": 0,
+    "initialTier": "low",
+    "rule": "每帧共享高低档由前一帧双路最大绝对原码决定；max|x| >= threshold 为高（等于算高）；帧 0 用初始峰档。"
+  },
+  "earliestFrame": 0,
+  "earliestSeconds": 0,
+  "divergence": {
+    "frame": 0,
+    "seconds": 0,
+    "channels": [
+      {
+        "channel": 0,
+        "label": "左声道",
+        "values": [
+          0,
+          100
+        ]
+      },
+      {
+        "channel": 1,
+        "label": "右声道",
+        "values": [
+          0
+        ]
+      }
+    ]
+  },
+  "badSegments": [],
+  "badFrameCount": 0,
+  "segments": [
+    {
+      "id": "s",
+      "index": 0,
+      "start": 0,
+      "end": 3,
+      "startSeconds": 0,
+      "endSeconds": 0.000375,
+      "bad": false,
+      "silenceAllowed": false,
+      "candidateTableIds": [
+        "T"
+      ],
+      "viableTableIds": [
+        "T"
+      ]
+    }
+  ],
+  "bypassCount": 0
+}

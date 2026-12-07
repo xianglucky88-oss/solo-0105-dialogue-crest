@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:recover": "node tools/recover-check.js",
+    "example:make": "node tools/make-example.js",
+    "recover:example": "node tools/make-example.js && node tools/recover.js examples/recovery/workorder.json examples/recovery/recorder.wav --out deliver/example --base recorder"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "schema": "recorder-recovery/1",
+  "rate": 8000,
+  "channels": 2,
+  "frames": 1,
+  "threshold": 10,
+  "initialPeak": 9,
+  "levels": [
+    0,
+    10,
+    -10
+  ],
+  "segments": [
+    {
+      "id": "s",
+      "start": 0,
+      "end": 1,
+      "tables": [
+        {
+          "id": "T",
+          "tiers": {
+            "low": {
+              "10": [
+                0
+              ]
+            },
+            "high": {
+              "20": [
+                10
+              ],
+              "22": [
+                -10
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "bypass": [],
+  "dialogue": {
+    "regionsText": "0, 1",
+    "floorDb": -90
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "recorder-recovery/1",
+  "verdict": "deliver",
+  "reason": "坏段外样流在全部相容解释上一致，坏段原位写零，准予交件。",
+  "rate": 16000,
+  "channels": 2,
+  "frames": 96000,
+  "tierRule": {
+    "threshold": 2048,
+    "initialPeak": 0,
+    "initialTier": "low",
+    "rule": "每帧共享高低档由前一帧双路最大绝对原码决定；max|x| >= threshold 为高（等于算高）；帧 0 用初始峰档。"
+  },
+  "earliestFrame": null,
+  "earliestSeconds": null,
+  "divergence": null,
+  "badSegments": [
+    {
+      "id": "drop-bad",
+      "start": 44640,
+      "end": 47840,
+      "startSeconds": 2.79,
+      "endSeconds": 2.99
+    }
+  ],
+  "badFrameCount": 3200,
+  "segments": [
+    {
+      "id": "rec-a",
+      "index": 0,
+      "start": 0,
+      "end": 12000,
+      "startSeconds": 0,
+      "endSeconds": 0.75,
+      "bad": false,
+      "silenceAllowed": false,
+      "candidateTableIds": [
+        "table-rec-a-decoy",
+        "table-rec-a-true"
+      ],
+      "viableTableIds": [
+        "table-rec-a-true"
+      ]
+    },
+    {
+      "id": "rec-b",
+      "index": 1,
+      "start": 12000,
+      "end": 40000,
+      "startSeconds": 0.75,
+      "endSeconds": 2.5,
+      "bad": false,
+      "silenceAllowed": false,
+      "candidateTableIds": [
+        "table-rec-b-decoy",
+        "table-rec-b-true"
+      ],
+      "viableTableIds": [
+        "table-rec-b-true"
+      ]
+    },
+    {
+      "id": "rec-c",
+      "index": 2,
+      "start": 40000,
+      "end": 44640,
+      "startSeconds": 2.5,
+      "endSeconds": 2.79,
+      "bad": false,
+      "silenceAllowed": false,
+      "candidateTableIds": [
+        "table-rec-c-decoy",
+        "table-rec-c-true"
+      ],
+      "viableTableIds": [
+        "table-rec-c-true"
+      ]
+    },
+    {
+      "id": "drop-bad",
+      "index": 3,
+      "start": 44640,
+      "end": 47840,
+      "startSeconds": 2.79,
+      "endSeconds": 2.99,
+      "bad": true,
+      "silenceAllowed": true,
+      "candidateTableIds": [],
+      "viableTableIds": []
+    },
+    {
+      "id": "rec-d",
+      "index": 4,
+      "start": 47840,
+      "end": 96000,
+      "startSeconds": 2.99,
+      "endSeconds": 6,
+      "bad": false,
+      "silenceAllowed": false,
+      "candidateTableIds": [
+        "table-rec-d-decoy",
+        "table-rec-d-true"
+      ],
+      "viableTableIds": [
+        "table-rec-d-true"
+      ]
+    }
+  ],
+  "bypassCount": 10
+}

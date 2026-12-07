@@ -1,0 +1,39 @@
+{
+  "schema": "recorder-delivery/1",
+  "recovery": {
+    "schema": "recorder-recovery/1",
+    "verdict": "incompatible",
+    "reason": "第 0 帧（0.000000 秒）不存在能接续全部约束的解释。",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 1,
+    "tierRule": {
+      "threshold": 10,
+      "initialPeak": 9,
+      "initialTier": "low",
+      "rule": "每帧共享高低档由前一帧双路最大绝对原码决定；max|x| >= threshold 为高（等于算高）；帧 0 用初始峰档。"
+    },
+    "earliestFrame": 0,
+    "earliestSeconds": 0,
+    "divergence": null,
+    "badSegments": [],
+    "badFrameCount": 0,
+    "segments": [
+      {
+        "id": "s",
+        "index": 0,
+        "start": 0,
+        "end": 1,
+        "startSeconds": 0,
+        "endSeconds": 0.000125,
+        "bad": false,
+        "silenceAllowed": false,
+        "candidateTableIds": [
+          "T"
+        ],
+        "viableTableIds": []
+      }
+    ],
+    "bypassCount": 0
+  }
+}
