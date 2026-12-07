@@ -317,6 +317,106 @@
       "consumers": [
         "main.js"
       ]
+    },
+    {
+      "id": "gear-decimal",
+      "paths": [
+        "gear/decimal.js"
+      ],
+      "responsibility": "提供 registerRms、decimalRat、ratProductEqual 所定义的统一精度登记与 BigInt 精确相等计算。",
+      "consumers": [
+        "gear/order.js",
+        "gear/evidence.js"
+      ]
+    },
+    {
+      "id": "gear-measure",
+      "paths": [
+        "gear/measure.js"
+      ],
+      "responsibility": "提供 measureChannel、measureChannels、wholePeak 所定义的参考窗/对白窗 RMS、样本峰与触满幅检测。",
+      "consumers": [
+        "gear/evidence.js",
+        "gear/process.js"
+      ]
+    },
+    {
+      "id": "gear-order",
+      "paths": [
+        "gear/order.js"
+      ],
+      "responsibility": "提供 normalizeOrder、readOrderJson 所定义的 gear-workorder/1 工单解析、源帧区间与有限倍率表校验。",
+      "consumers": [
+        "gear/process.js",
+        "gear/cli.js",
+        "ui/gear-panel.js"
+      ]
+    },
+    {
+      "id": "gear-evidence",
+      "paths": [
+        "gear/evidence.js"
+      ],
+      "responsibility": "提供 resolveEvidence 所定义的物证资格排除、证据图分量、容差/精确对约束求解与每档倍率唯一性裁决。",
+      "consumers": [
+        "gear/process.js"
+      ]
+    },
+    {
+      "id": "gear-process",
+      "paths": [
+        "gear/process.js"
+      ],
+      "responsibility": "提供 processWorkOrder 所定义的逐档浮点恢复、对白门限与共同增益、恢复峰限制、停交源帧报告与 PCM16 交付。",
+      "consumers": [
+        "gear/cli.js",
+        "gear/index.js",
+        "domain/project.js",
+        "ui/gear-panel.js",
+        "tools/gear-check.js"
+      ]
+    },
+    {
+      "id": "gear-fixture",
+      "paths": [
+        "gear/fixture.js"
+      ],
+      "responsibility": "提供 happy、ceiling、conflict、ambiguous、pin、exclusions、noAnchor、dialogueExclusion、pairConflict 合成工单与双路 PCM 样例。",
+      "consumers": [
+        "tools/gear-check.js",
+        "tools/gear-demo.js",
+        "ui/gear-panel.js"
+      ]
+    },
+    {
+      "id": "gear-cli",
+      "paths": [
+        "gear/cli.js"
+      ],
+      "responsibility": "提供工单换档校准命令行入口、交付/报告/试听落盘与 0/2/1 退出码。",
+      "consumers": [
+        "tools/gear-check.js"
+      ]
+    },
+    {
+      "id": "ui-gear-panel",
+      "paths": [
+        "ui/gear-panel.js"
+      ],
+      "responsibility": "提供工单 JSON/原录 WAV 读取、内置样例载入、校准串接、试听播放器与下载交互。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-gear-reading",
+      "paths": [
+        "ui/gear-reading.js"
+      ],
+      "responsibility": "提供 gearReading 所定义的证据裁决、未证源帧、档位与对白表格报告渲染。",
+      "consumers": [
+        "ui/gear-panel.js"
+      ]
     }
   ],
   "workflows": [
@@ -496,6 +596,32 @@
       "success": "末尾样本不全时拒绝文件。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- truncated"
+    },
+    {
+      "id": "gear-calibration",
+      "name": "工单换档电平恢复与停交裁决",
+      "entry": "gear/cli.js",
+      "module_ids": [
+        "gear-order",
+        "gear-measure",
+        "gear-evidence",
+        "gear-process",
+        "gear-decimal",
+        "gear-fixture",
+        "gear-cli",
+        "ui-gear-panel",
+        "ui-gear-reading"
+      ],
+      "steps": [
+        "按源帧左闭右开登记每路换档区间与同路互不重叠参考窗，按原录样本测 RMS。",
+        "排除触满幅、跨多个档、实测 RMS 为零的窗；按标称容差、同组恢复值容差与台账精确对核对证据。",
+        "在有限正倍率表上求所有相容校准，要求有效绝对锚且每档倍率唯一；冲突组挂起相连档，独立有证档保留。",
+        "跨未证档对白窗不用于增益；出件范围仍有未证样本则停交并指出源帧，原录与试听保留。",
+        "可交付时浮点域逐档恢复波峰，沿用原对白门限与目标，共同增益受恢复后整段双路实样本峰限制，按原帧序声道写 PCM16。"
+      ],
+      "success": "20 组 gear-check 检查通过：九类场景裁决、逐样本 PCM16 链路与 CLI 退出码均符合工单规则。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check:gear"
     }
   ],
   "complexity": {
@@ -509,7 +635,13 @@
       "统一增益维护平衡",
       "波形窗口读数",
       "成品与报告",
-      "拒绝截断输入"
+      "拒绝截断输入",
+      "源帧换档区间与参考窗测量",
+      "标称/同组容差与台账精确等式证据核对",
+      "有限倍率表约束求解与倍率唯一性",
+      "证据冲突挂起与独立档保留",
+      "未证源帧停交报告",
+      "恢复峰限制的共同节目增益与 PCM16 交付"
     ]
   }
 }

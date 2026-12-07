@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:gear": "node tools/gear-check.js",
+    "check:all": "node tools/workflow.js && node tools/gear-check.js",
+    "gear": "node gear/cli.js",
+    "gear:demo": "node tools/gear-demo.js"
   }
 }

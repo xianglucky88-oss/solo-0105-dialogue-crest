@@ -9,6 +9,9 @@ import {report} from './report.js';
 import {settings} from './settings.js';
 import {wave} from './wave.js';
 import {decode} from './decode.js';
+// 工单换档校准（源帧换档区间 + 参考窗物证 + 倍率表恢复 + 停交裁决）的领域入口。
+export {processWorkOrder as calibrateGears} from '../gear/process.js';
+export {normalizeOrder as normalizeGearOrder} from '../gear/order.js';
 export function calibrate(audio,text,preferences) {
   const rules=settings(preferences), regions=parseRegions(text,audio), slices=windows(regions,audio.rate);
   const records=gate(audio,slices,rules.floor), original=measurement(records), highest=peak(audio), decision=gain(original,highest,rules);

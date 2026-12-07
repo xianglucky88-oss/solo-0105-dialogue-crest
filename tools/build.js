@@ -2,7 +2,7 @@ import {cpSync, readdirSync, readFileSync, existsSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 
-const assets = ['index.html', 'style.css', 'main.js', 'domain', 'ui'];
+const assets = ['index.html', 'style.css', 'main.js', 'domain', 'ui', 'gear'];
 const pending = ['main.js'];
 const reachable = new Set();
 while (pending.length) {
