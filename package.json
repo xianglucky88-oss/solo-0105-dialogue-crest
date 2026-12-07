@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "transmission:test": "node --test transmission-master/test/*.test.js",
+    "transmission:demo": "npm --prefix transmission-master run demo",
+    "transmission:serve": "node transmission-master/serve.js",
+    "transmission:make": "node transmission-master/src/cli.js"
   }
 }

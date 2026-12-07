@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单声道 PCM16 静噪发送母带工作台</title>
+  <style>
+    :root { color-scheme: dark; --bg:#111018; --panel:#1b1826; --line:#342d46; --text:#f2edff; --muted:#b7accf; --gold:#e5b877; --green:#79d2a6; --red:#ff8f8f; --blue:#8ab4ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:20px 24px; border-bottom:1px solid var(--line); background:linear-gradient(120deg,#211a31,#15131f); }
+    h1 { margin:0 0 4px; font-size:22px; }
+    header p { margin:0; color:var(--muted); }
+    main { max-width:1180px; margin:0 auto; padding:20px 24px 60px; display:grid; gap:18px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    label.field { display:block; }
+    label.field span { display:block; color:var(--muted); margin-bottom:6px; }
+    input[type=file] { width:100%; color:var(--text); }
+    button { appearance:none; border:1px solid #5a4a78; background:#33284a; color:var(--text); border-radius:9px; padding:9px 14px; font:inherit; cursor:pointer; }
+    button:hover:not(:disabled) { border-color:var(--gold); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    button.primary { background:linear-gradient(135deg,#8a5cf6,#5d3fd3); border-color:#a486ff; font-weight:700; }
+    button.gold { background:#4a351c; border-color:var(--gold); color:#ffe0ad; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .notice { white-space:pre-wrap; border-radius:10px; padding:12px 14px; display:none; }
+    .notice.ok { display:block; background:#173026; border:1px solid #2f6b50; color:var(--green); }
+    .notice.err { display:block; background:#351c22; border:1px solid #7a3542; color:var(--red); }
+    dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:0; }
+    dt { color:var(--muted); } dd { margin:0; font-variant-numeric:tabular-nums; }
+    .players { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    audio { width:100%; }
+    .ab { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; margin-top:14px; }
+    input[type=range] { width:100%; accent-color:var(--gold); }
+    .frame { font-variant-numeric:tabular-nums; color:var(--gold); min-width:150px; text-align:right; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); position:sticky; top:0; background:var(--panel); }
+    .table-wrap { max-height:340px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    .bad { color:var(--red); } .good { color:var(--green); } .muted { color:var(--muted); }
+    code { color:#ffd89b; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>单声道 PCM16 静噪接收机 · 独立发送母带</h1>
+  <p>按工单档搜索固定正增益与唯一允许的 <code>+P / −P</code> 引导对，帧级仿真迟滞门、确认帧状态和前帧补回；同帧 A/B 切听实发与实收。</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="grid">
+      <label class="field"><span>源 WAV（必须单声道 PCM16）</span><input id="sourceFile" type="file" accept=".wav,audio/wav"></label>
+      <label class="field"><span>工单 JSON（增益档、P、门限、窗口、目标）</span><input id="orderFile" type="file" accept=".json,application/json"></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="run" class="primary">求解并生成母带</button>
+      <button id="example">载入内置示例工单与源</button>
+      <button id="downloadMaster" disabled>下载 master.wav（实发）</button>
+      <button id="downloadReceived" disabled>下载 received.wav（实收）</button>
+      <button id="downloadReport" disabled>下载 report.json</button>
+    </div>
+    <div id="notice" class="notice" role="status"></div>
+  </section>
+
+  <section id="resultPanel" class="panel hidden">
+    <h2 style="margin-top:0">选中方案</h2>
+    <div id="summary"></div>
+  </section>
+
+  <section id="listenPanel" class="panel hidden">
+    <h2 style="margin-top:0">同帧切听</h2>
+    <div class="players">
+      <div><strong>实发 master.wav</strong><audio id="masterAudio" controls preload="auto"></audio></div>
+      <div><strong>实收 received.wav</strong><audio id="receivedAudio" controls preload="auto"></audio></div>
+    </div>
+    <div class="ab">
+      <button id="playMaster" class="gold">听实发</button>
+      <input id="frameSlider" type="range" min="0" max="0" value="0" step="1" aria-label="帧位置">
+      <div id="frameReadout" class="frame">帧 0 / 0</div>
+      <button id="playReceived" class="gold">听实收</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">切换按钮会把另一条流定位到同一帧并播放；拖动帧尺会同步两条流的位置。引导码只参与门检，实收路径中已静音。</p>
+  </section>
+
+  <section id="candidatePanel" class="panel hidden">
+    <h2 style="margin-top:0">候选排序与拒收原因</h2>
+    <div class="table-wrap"><table id="candidateTable"></table></div>
+  </section>
+</main>
+
+<script type="module">
+import { readMonoPcm16Wav, writeMonoPcm16Wav } from './src/wav.js';
+import { solveTransmissionMaster, NoFeasibleMasterError } from './src/engine.js';
+
+const $ = (id) => document.getElementById(id);
+const notice = $('notice');
+let sourceAudio = null;
+let workOrder = null;
+let lastResult = null;
+let masterUrl = null, receivedUrl = null, reportBlob = null;
+let activeStream = 'master';
+
+function showNotice(message, kind = 'ok') {
+  notice.textContent = message;
+  notice.className = `notice ${kind}`;
+}
+function clearNotice() { notice.className = 'notice'; notice.textContent = ''; }
+
+async function readFileBytes(file) { return new Uint8Array(await file.arrayBuffer()); }
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function fmtDb(x) { return Number.isFinite(x) ? `${x.toFixed(3)} dBFS` : '−∞ dBFS'; }
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+$('sourceFile').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    sourceAudio = readMonoPcm16Wav(await readFileBytes(file));
+    showNotice(`已读取源：${file.name}，${sourceAudio.rate} Hz，${sourceAudio.frames} 帧（${(sourceAudio.frames / sourceAudio.rate).toFixed(3)} s）。`);
+  } catch (error) {
+    sourceAudio = null;
+    showNotice(error.message, 'err');
+  }
+});
+
+$('orderFile').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    workOrder = JSON.parse(await file.text());
+    showNotice(`已读取工单：${file.name}。`);
+  } catch (error) {
+    workOrder = null;
+    showNotice(`工单读取失败：${error.message}`, 'err');
+  }
+});
+
+$('example').addEventListener('click', async () => {
+  try {
+    const [wavBytes, orderText] = await Promise.all([
+      fetch('./examples/source.wav').then((r) => { if (!r.ok) throw new Error('缺少 examples/source.wav，请先运行示例生成脚本'); return r.arrayBuffer(); }),
+      fetch('./examples/work-order.json').then((r) => { if (!r.ok) throw new Error('缺少 examples/work-order.json'); return r.text(); }),
+    ]);
+    sourceAudio = readMonoPcm16Wav(new Uint8Array(wavBytes));
+    workOrder = JSON.parse(orderText);
+    $('sourceFile').value = ''; $('orderFile').value = '';
+    showNotice('已载入内置示例。点击“求解并生成母带”。');
+  } catch (error) { showNotice(error.message, 'err'); }
+});
+
+function renderSummary(result) {
+  const r = result.report.selection;
+  const o = r.objective;
+  $('summary').innerHTML = `
+    <dl>
+      <dt>选用增益档</dt><dd>#${r.gainTierIndex + 1} · ${escapeHtml(r.gainTier.id)} · ${r.gainTier.db.toFixed(4)} dB · 线性 ×${r.gainTier.linear.toFixed(8)}</dd>
+      <dt>引导对</dt><dd>${r.leaderPairCount === 0 ? '无' : `帧 ${r.leaderStart}–${r.leaderStart + 1}：[+${r.leaderPair[0]}, ${r.leaderPair[1]}]`}</dd>
+      <dt>实发峰</dt><dd>${r.actualPeak.peakAbs} 码 @ 帧 ${r.actualPeak.peakFrame} · ${fmtDb(r.actualPeak.peakDbfs)}；峰限 ${result.order.peakLimitCode} 码</dd>
+      <dt>送审 RMS（含静音）</dt><dd>${o.reviewRmsCode.toFixed(3)} 码 · ${fmtDb(o.reviewRmsDbfs)}；目标 ${escapeHtml(JSON.stringify(o.target))}；排序误差 ${o.error.toFixed(6)}</dd>
+      <dt>候选</dt><dd>评估 ${r.evaluatedCandidates}，可行 ${r.feasibleCandidates}</dd>
+      <dt>开门事件</dt><dd>${r.receiver.openEvents.map((e) => `帧 ${e.confirmFrame}（连续 ${e.confirmFrames}）`).join('；') || '无'}</dd>
+      <dt>关门事件</dt><dd>${r.receiver.closeEvents.map((e) => `帧 ${e.confirmFrame}（连续 ${e.confirmFrames}）`).join('；') || '无'}</dd>
+      <dt>补回区间</dt><dd>${r.receiver.backfillRanges.map((b) => `开门帧 ${b.openFrame} 补回 ${b.appliedPrecedingFrames} 前帧 → [${b.start},${b.end})${b.truncatedAtHead ? '（开头截短）' : ''}`).join('；') || '无'}</dd>
+      <dt>校验</dt><dd class="good">字头 ${r.checks.head.checkedNonzeroFrames} 个非零源帧全部对应；安静窗 ${r.checks.quiet.length} 个全关/无补回；送审实收帧 ${r.checks.review.receivedProgramFrameCount}</dd>
+    </dl>`;
+}
+
+function renderCandidates(result) {
+  const rows = result.report.candidates.map((c, i) => {
+    const obj = c.objective;
+    const errors = c.valid ? '' : `<div class="bad">${c.errors.slice(0, 4).map(escapeHtml).join('<br>')}${c.errors.length > 4 ? `<br>…另有 ${c.errors.length - 4} 项` : ''}</div>`;
+    return `<tr>
+      <td>${i + 1}</td>
+      <td class="${c.valid ? 'good' : 'bad'}">${c.valid ? '可行' : '拒收'}</td>
+      <td>${escapeHtml(c.gainTier.id)}<br><span class="muted">${c.gainTier.db.toFixed(2)} dB / ×${c.gainTier.linear.toFixed(4)}</span></td>
+      <td>${c.pairCount}</td>
+      <td>${c.leaderStart ?? '—'}</td>
+      <td>${obj.error.toFixed(6)}<br><span class="muted">${obj.reviewRmsDbfs == null ? '-∞' : obj.reviewRmsDbfs.toFixed(2)} dBFS</span></td>
+      <td>${c.actualPeak.peakAbs}</td>
+      <td>${errors}</td>
+    </tr>`;
+  }).join('');
+  $('candidateTable').innerHTML = `<thead><tr><th>#</th><th>裁决</th><th>增益</th><th>引导对</th><th>起点</th><th>RMS 误差</th><th>峰码</th><th>原因</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+function setupPlayers(result) {
+  if (masterUrl) URL.revokeObjectURL(masterUrl);
+  if (receivedUrl) URL.revokeObjectURL(receivedUrl);
+  const masterBlob = new Blob([writeMonoPcm16Wav(result.master, result.source.rate)], { type: 'audio/wav' });
+  const receivedBlob = new Blob([writeMonoPcm16Wav(result.received, result.source.rate)], { type: 'audio/wav' });
+  masterUrl = URL.createObjectURL(masterBlob);
+  receivedUrl = URL.createObjectURL(receivedBlob);
+  reportBlob = new Blob([JSON.stringify(result.report, null, 2)], { type: 'application/json' });
+  const master = $('masterAudio'), received = $('receivedAudio');
+  master.src = masterUrl; received.src = receivedUrl;
+  const slider = $('frameSlider');
+  slider.max = String(result.source.frames - 1);
+  slider.value = '0';
+  updateFrameReadout(0, result.source.rate, result.source.frames);
+  $('downloadMaster').disabled = false;
+  $('downloadReceived').disabled = false;
+  $('downloadReport').disabled = false;
+  $('resultPanel').classList.remove('hidden');
+  $('listenPanel').classList.remove('hidden');
+  $('candidatePanel').classList.remove('hidden');
+}
+
+function currentFrame(audio, rate, frames) {
+  const f = Math.round(audio.currentTime * rate);
+  return Math.max(0, Math.min(frames - 1, Number.isFinite(f) ? f : 0));
+}
+function updateFrameReadout(frame, rate, frames) {
+  $('frameReadout').textContent = `帧 ${frame} / ${frames} · ${(frame / rate).toFixed(4)} s`;
+  $('frameSlider').value = String(frame);
+}
+function syncToFrame(frame) {
+  if (!lastResult) return;
+  const t = frame / lastResult.source.rate;
+  for (const id of ['masterAudio', 'receivedAudio']) {
+    const el = $(id);
+    if (Math.abs(el.currentTime - t) > 1 / lastResult.source.rate) el.currentTime = t;
+  }
+  updateFrameReadout(frame, lastResult.source.rate, lastResult.source.frames);
+}
+async function switchStream(kind) {
+  if (!lastResult) return;
+  const master = $('masterAudio'), received = $('receivedAudio');
+  const oldEl = activeStream === 'master' ? master : received;
+  const newEl = kind === 'master' ? master : received;
+  const frame = currentFrame(oldEl, lastResult.source.rate, lastResult.source.frames);
+  oldEl.pause();
+  newEl.currentTime = frame / lastResult.source.rate;
+  activeStream = kind;
+  try { await newEl.play(); } catch { /* 浏览器可能要求再次点击；控件仍可手动播放 */ }
+  updateFrameReadout(frame, lastResult.source.rate, lastResult.source.frames);
+}
+
+$('frameSlider').addEventListener('input', () => {
+  if (!lastResult) return;
+  const frame = Number($('frameSlider').value);
+  syncToFrame(frame);
+});
+for (const [id, kind] of [['masterAudio', 'master'], ['receivedAudio', 'received']]) {
+  $(id).addEventListener('timeupdate', () => {
+    if (!lastResult || activeStream !== kind) return;
+    const frame = currentFrame($(id), lastResult.source.rate, lastResult.source.frames);
+    updateFrameReadout(frame, lastResult.source.rate, lastResult.source.frames);
+  });
+  $(id).addEventListener('play', () => { activeStream = kind; });
+}
+$('playMaster').addEventListener('click', () => switchStream('master'));
+$('playReceived').addEventListener('click', () => switchStream('received'));
+$('downloadMaster').addEventListener('click', () => lastResult && downloadBlob(new Blob([writeMonoPcm16Wav(lastResult.master, lastResult.source.rate)], { type: 'audio/wav' }), 'master.wav'));
+$('downloadReceived').addEventListener('click', () => lastResult && downloadBlob(new Blob([writeMonoPcm16Wav(lastResult.received, lastResult.source.rate)], { type: 'audio/wav' }), 'received.wav'));
+$('downloadReport').addEventListener('click', () => reportBlob && downloadBlob(reportBlob, 'report.json'));
+
+$('run').addEventListener('click', () => {
+  try {
+    if (!sourceAudio) throw new Error('请先选择有效的单声道 PCM16 源 WAV。');
+    if (!workOrder) throw new Error('请先选择工单 JSON。');
+    const result = solveTransmissionMaster(sourceAudio, workOrder);
+    lastResult = result; // 成功后才替换上次结果；无解时保留上一次可听方案。
+    renderSummary(result);
+    renderCandidates(result);
+    setupPlayers(result);
+    showNotice(`求解完成：选择增益 ×${result.selected.gainTier.linear.toFixed(6)}，引导对 ${result.selected.pairCount} 个，全部硬约束通过。`);
+  } catch (error) {
+    if (error instanceof NoFeasibleMasterError) {
+      showNotice(`${error.message}\n上次成功方案已保留，可继续切听。`, 'err');
+      if (error.diagnostics?.length) {
+        renderCandidates({ report: { candidates: error.diagnostics } });
+        $('candidatePanel').classList.remove('hidden');
+      }
+    } else {
+      showNotice(error.message || String(error), 'err');
+    }
+  }
+});
+</script>
+</body>
+</html>

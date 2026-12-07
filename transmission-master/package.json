@@ -1,0 +1,22 @@
+{
+  "name": "squelch-transmission-master",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./cli": "./src/cli.js",
+    "./app.html": "./app.html"
+  },
+  "description": "Independent mono PCM16 squelch-receiver transmission master builder",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/generate-example.mjs && node src/cli.js examples/source.wav examples/work-order.json examples/out",
+    "make": "node src/cli.js",
+    "serve": "node serve.js"
+  }
+}

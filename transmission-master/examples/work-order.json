@@ -1,0 +1,60 @@
+{
+  "schema": "squelch-transmission-work-order/1",
+  "description": "自包含示例工单：演示增益档搜索、+P/-P 引导对、迟滞门检与前帧补回。",
+  "gainUnit": "linear",
+  "gainTiers": [
+    0.75,
+    1,
+    1.25
+  ],
+  "reservedP": 24000,
+  "peakLimitCode": 28000,
+  "targetRmsCode": 3497,
+  "gate": {
+    "openThresholdCode": 2000,
+    "closeThresholdCode": 1000,
+    "openConfirmFrames": 2,
+    "closeConfirmFrames": 4,
+    "backfillFrames": 240
+  },
+  "headWindow": {
+    "startFrame": 12000,
+    "endFrame": 18000,
+    "unit": "frame"
+  },
+  "quietWindows": [
+    {
+      "startFrame": 0,
+      "endFrame": 8000,
+      "unit": "frame"
+    },
+    {
+      "startFrame": 40000,
+      "endFrame": 48000,
+      "unit": "frame"
+    }
+  ],
+  "reviewWindow": {
+    "startFrame": 8500,
+    "endFrame": 40000,
+    "unit": "frame"
+  },
+  "silenceRegions": [
+    {
+      "startFrame": 8000,
+      "endFrame": 12000,
+      "unit": "frame"
+    }
+  ],
+  "leader": {
+    "enabled": true,
+    "maxPairs": 1,
+    "allowedStarts": [
+      9000
+    ],
+    "pattern": [
+      "+P",
+      "-P"
+    ]
+  }
+}
