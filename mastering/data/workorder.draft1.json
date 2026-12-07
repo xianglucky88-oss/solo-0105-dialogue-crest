@@ -1,0 +1,65 @@
+{
+  "schema": "dialogue-mastering-workorder/1",
+  "id": "W-2026-1207-01",
+  "title": "左右轮流承担对白的节目拷到末代母带",
+  "source": "program.wav",
+  "sourceSha256": null,
+  "rate": 16000,
+  "channels": 2,
+  "window": { "stepSeconds": 0.1 },
+  "gate": { "floorDb": -34 },
+  "ratio": { "multiple": 4 },
+  "quantization": {
+    "sampleCodeStep": 1,
+    "tieRule": "half-step-away-from-zero",
+    "codeBounds": [-32768, 32767],
+    "note": "每代把上代实码乘所选共用增益档，按整数码步长取最近码，半档中点远离零，再按 codeBounds 截平；实码传入下代。"
+  },
+  "regions": [
+    { "id": "r1", "startSeconds": 0.5, "endSeconds": 1.6, "speaker": "L" },
+    { "id": "r2", "startSeconds": 1.8, "endSeconds": 2.9, "speaker": "R" },
+    { "id": "r3", "startSeconds": 3.1, "endSeconds": 4.2, "speaker": "L" },
+    { "id": "r4", "startSeconds": 4.4, "endSeconds": 5.5, "speaker": "R" },
+    { "id": "r5", "startSeconds": 5.7, "endSeconds": 6.8, "speaker": "L" },
+    { "id": "r6", "startSeconds": 7.0, "endSeconds": 8.1, "speaker": "R" },
+    { "id": "r7", "startSeconds": 8.4, "endSeconds": 9.3, "speaker": "L", "note": "工单标注 L；原料中强声在 R，预期倍数裁决落选，身份不互换。" },
+    { "id": "r8", "startSeconds": 9.5, "endSeconds": 10.2, "speaker": "R", "note": "低能段，预期过门失败落选；其帧仍计峰与截平。" }
+  ],
+  "requirements": [
+    { "channel": 0, "minValidWindows": 10, "rmsMinCode": 5200, "rmsMaxCode": 6800, "rmsTargetCode": 6000 },
+    { "channel": 1, "minValidWindows": 10, "rmsMinCode": 5200, "rmsMaxCode": 6800, "rmsTargetCode": 6000 }
+  ],
+  "generations": [
+    {
+      "id": "G1",
+      "ladder": { "stepDb": 1.0, "minDb": -6, "maxDb": 6 },
+      "peakLimitCode": 30000,
+      "clipFrameLimit": 12,
+      "protection": [
+        { "id": "P1-L-r1", "channel": 0, "startSeconds": 0.5, "endSeconds": 1.6, "minAbsCode": 16000 }
+      ]
+    },
+    {
+      "id": "G2",
+      "ladder": { "stepDb": 0.5, "minDb": -3, "maxDb": 3 },
+      "peakLimitCode": 31500,
+      "clipFrameLimit": 12,
+      "protection": [
+        { "id": "P2-R-r2", "channel": 1, "startSeconds": 1.8, "endSeconds": 2.9, "minAbsCode": 17000 }
+      ]
+    },
+    {
+      "id": "G3",
+      "ladder": { "stepDb": 0.5, "minDb": -4, "maxDb": 4 },
+      "peakLimitCode": 32767,
+      "clipFrameLimit": 12,
+      "protection": [
+        { "id": "P3-L-r5", "channel": 0, "startSeconds": 5.7, "endSeconds": 6.8, "minAbsCode": 20000 }
+      ]
+    }
+  ],
+  "objective": {
+    "lexicographic": ["totalClipFrames", "rmsDeviationSumCode"],
+    "tieBreak": "lexicographic-tier-index-ascending"
+  }
+}

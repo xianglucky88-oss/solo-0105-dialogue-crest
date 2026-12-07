@@ -9,6 +9,11 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "task:material": "node mastering/bin/make-material.js",
+    "task:solve": "node mastering/bin/solve.js",
+    "task:verify": "node mastering/bin/verify.js",
+    "task:selftest": "node mastering/bin/selftest.js",
+    "task:all": "npm run task:material && npm run task:solve && npm run task:verify && npm run task:selftest"
   }
 }
