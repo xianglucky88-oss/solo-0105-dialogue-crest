@@ -6,6 +6,7 @@ import {sourceAudio,setSource,clearSource} from './ui/listen.js';
 import {reading} from './ui/reading.js';
 import {parameters} from './ui/parameters.js';
 import {handle,show} from './ui/notice.js';
+import {mountBleed} from './ui/bleed.js';
 const $=id=>document.getElementById(id), form=$('measure'), notice=$('notice');
 let audio, result;
 function clearResult(){
@@ -22,3 +23,9 @@ form.onsubmit=handle(notice,e=>{
   $('wav').disabled=$('json').disabled=false; show(notice,result.report.gain.limited?'全节目样本峰限制了增益。':'已完成校准。');
 });
 $('wav').onclick=()=>exportWave(result);$('json').onclick=()=>exportReport(result);$('sample').click();
+
+mountBleed($('view-bleed'));
+const tabs=[[$('tab-calibrate'),$('view-calibrate')],[$('tab-bleed'),$('view-bleed')]];
+for(const [button,view] of tabs) button.onclick=()=>{
+  for(const [otherButton,otherView] of tabs){otherButton.classList.toggle('active',otherButton===button);otherView.hidden=otherView!==view;}
+};
