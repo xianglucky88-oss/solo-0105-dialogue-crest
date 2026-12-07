@@ -1,0 +1,92 @@
+{
+  "schema": "public-redaction-marks/1",
+  "rate": 16000,
+  "timeUnit": "frames",
+  "description": "合成审听任务包（确定性生成）：original.wav 原录音，bed.wav 许可底声。",
+  "deleteIntervals": [
+    {
+      "start": 28800,
+      "end": 37600
+    },
+    {
+      "start": 69600,
+      "end": 74000,
+      "leftTransitionMax": 128,
+      "rightTransitionMax": 128
+    },
+    {
+      "start": 75200,
+      "end": 78400
+    },
+    {
+      "start": 92000,
+      "end": 95200
+    }
+  ],
+  "mustKeepFrames": [
+    12345,
+    50000,
+    82000,
+    {
+      "start": 74400,
+      "end": 74800
+    }
+  ],
+  "transition": {
+    "leftMaxFrames": 96,
+    "rightMaxFrames": 96,
+    "unit": "frames"
+  },
+  "dialogueRegions": [
+    {
+      "start": 8000,
+      "end": 25600
+    },
+    {
+      "start": 46400,
+      "end": 67200
+    },
+    {
+      "start": 78400,
+      "end": 89600
+    }
+  ],
+  "windowFrames": 1600,
+  "hopFrames": 1600,
+  "gateFloorDb": -34,
+  "target": {
+    "lowDb": -19.5,
+    "highDb": -16.5
+  },
+  "ceilingDb": -1,
+  "junctionMaxDeltaCodes": 320,
+  "commonGainDb": [
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "replacementGainDb": [
+    -12,
+    -9,
+    -6,
+    -3,
+    0,
+    3,
+    6
+  ],
+  "bedLicense": {
+    "startMin": 0,
+    "startMax": 128000
+  },
+  "ramp": "linear"
+}

@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "redact": "node tools/redact.js",
+    "redact:demo": "node tools/make-demo-fixture.js examples/synthetic-task && node tools/redact.js --bundle examples/synthetic-task",
+    "redact:check": "node tools/redact-check.js",
+    "redact:await": "node tools/await-bundle.js"
   }
 }

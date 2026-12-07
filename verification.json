@@ -1,0 +1,247 @@
+{
+  "allPass": true,
+  "failures": [],
+  "checks": {
+    "container": {
+      "framesMatch": true,
+      "rateMatch": true,
+      "channelsMatch": true
+    },
+    "peak": {
+      "code": 21799,
+      "frame": 1920,
+      "channel": 0,
+      "dB": -3.5402672715454644,
+      "limitCodes": 29204,
+      "pass": true
+    },
+    "dialogue": {
+      "db": -18.913661762065356
+    },
+    "target": {
+      "admittedWindows": 30,
+      "gateRejected": 0,
+      "pureRejected": 1,
+      "lowDb": -19.5,
+      "highDb": -16.5,
+      "midDb": -18,
+      "readbackDb": -18.9137,
+      "pass": true
+    },
+    "keeps": {
+      "framesOrSamplesChecked": 806,
+      "pass": true,
+      "mismatches": []
+    },
+    "replay": {
+      "pass": true,
+      "mismatches": []
+    },
+    "provenance": {
+      "pass": true,
+      "transitionReferencesDeletedCore": []
+    },
+    "junctions": {
+      "pass": true,
+      "limitCodes": 320,
+      "maxDeltaCodes": 320,
+      "items": [
+        {
+          "group": "p0-g0",
+          "boundaryFrame": 28800,
+          "kind": "hard-left",
+          "deltaLeftCodes": 192,
+          "deltaRightCodes": 315,
+          "limit": 320
+        },
+        {
+          "group": "p0-g0",
+          "boundaryFrame": 37600,
+          "kind": "hard-right",
+          "deltaLeftCodes": 275,
+          "deltaRightCodes": 316,
+          "limit": 320
+        },
+        {
+          "group": "p0-g1",
+          "boundaryFrame": 69600,
+          "kind": "hard-left",
+          "deltaLeftCodes": 294,
+          "deltaRightCodes": 204,
+          "limit": 320
+        },
+        {
+          "group": "p0-g1",
+          "boundaryFrame": 74000,
+          "kind": "hard-right",
+          "deltaLeftCodes": 302,
+          "deltaRightCodes": 304,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75188,
+          "kind": "outer-left",
+          "deltaLeftCodes": 6,
+          "deltaRightCodes": 3,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75200,
+          "kind": "mix-bed-left-inner",
+          "deltaLeftCodes": 30,
+          "deltaRightCodes": 24,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 78400,
+          "kind": "bed-mix-right-inner",
+          "deltaLeftCodes": 17,
+          "deltaRightCodes": 22,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 78401,
+          "kind": "outer-right",
+          "deltaLeftCodes": 213,
+          "deltaRightCodes": 297,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75189,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 285,
+          "deltaRightCodes": 67,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75190,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 293,
+          "deltaRightCodes": 58,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75191,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 307,
+          "deltaRightCodes": 64,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75192,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 54,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75193,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 320,
+          "deltaRightCodes": 56,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75194,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 304,
+          "deltaRightCodes": 69,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75195,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 37,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75196,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 284,
+          "deltaRightCodes": 82,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75197,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 59,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75198,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 276,
+          "deltaRightCodes": 38,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75199,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 285,
+          "deltaRightCodes": 102,
+          "limit": 320
+        },
+        {
+          "group": "p0-g3",
+          "boundaryFrame": 92000,
+          "kind": "hard-left",
+          "deltaLeftCodes": 291,
+          "deltaRightCodes": 244,
+          "limit": 320
+        },
+        {
+          "group": "p0-g3",
+          "boundaryFrame": 95200,
+          "kind": "hard-right",
+          "deltaLeftCodes": 98,
+          "deltaRightCodes": 23,
+          "limit": 320
+        }
+      ]
+    },
+    "stereoShared": {
+      "pass": true,
+      "note": "L/R 使用相同帧号、权重与标量增益"
+    }
+  },
+  "metrics": {
+    "dialogueDb": -18.913661762065356,
+    "peak": {
+      "code": 21799,
+      "frame": 1920,
+      "channel": 0,
+      "dB": -3.5402672715454644
+    }
+  },
+  "summary": {
+    "frames": 96000,
+    "peakCode": 21799,
+    "peakDb": -3.54,
+    "dialogueDb": -18.9137,
+    "targetRange": [
+      -19.5,
+      -16.5
+    ],
+    "admittedWindows": 30,
+    "maxJunctionDeltaCodes": 320,
+    "junctionLimitCodes": 320,
+    "keepFramesChecked": 806
+  }
+}

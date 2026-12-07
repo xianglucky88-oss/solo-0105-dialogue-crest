@@ -1,0 +1,593 @@
+{
+  "schema": "public-redaction-delivery/1",
+  "status": "delivered",
+  "generatedBy": "redaction/engine.js",
+  "rate": 16000,
+  "channels": 2,
+  "original": {
+    "frames": 96000,
+    "durationSec": 6
+  },
+  "bed": {
+    "frames": 128000,
+    "durationSec": 8
+  },
+  "parameters": {
+    "windowFrames": 1600,
+    "hopFrames": 1600,
+    "gateFloorDb": -34,
+    "targetLowDb": -19.5,
+    "targetHighDb": -16.5,
+    "targetMidDb": -18,
+    "ceilingDb": -1,
+    "junctionMaxDeltaCodes": 320,
+    "commonGainDbGrid": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "replacementGainDbGrid": [
+      -12,
+      -9,
+      -6,
+      -3,
+      0,
+      3,
+      6
+    ],
+    "ramp": "linear",
+    "bedLicense": {
+      "startMin": 0,
+      "startMax": 128000
+    }
+  },
+  "mergedDeleteSegments": [
+    {
+      "start": 28800,
+      "end": 37600
+    },
+    {
+      "start": 69600,
+      "end": 74000
+    },
+    {
+      "start": 75200,
+      "end": 78400
+    },
+    {
+      "start": 92000,
+      "end": 95200
+    }
+  ],
+  "mustKeepFrames": [
+    {
+      "start": 12345,
+      "end": 12346
+    },
+    {
+      "start": 50000,
+      "end": 50001
+    },
+    {
+      "start": 74400,
+      "end": 74800
+    },
+    {
+      "start": 82000,
+      "end": 82001
+    }
+  ],
+  "effectiveCores": [
+    {
+      "start": 28800,
+      "end": 37600
+    },
+    {
+      "start": 69600,
+      "end": 74000
+    },
+    {
+      "start": 75200,
+      "end": 78400
+    },
+    {
+      "start": 92000,
+      "end": 95200
+    }
+  ],
+  "partitionsConsidered": [
+    [
+      "p0-g0",
+      "p0-g1",
+      "p0-g2",
+      "p0-g3"
+    ]
+  ],
+  "schedule": [
+    {
+      "group": "p0-g0",
+      "coreFrames": [
+        {
+          "start": 28800,
+          "end": 37600
+        }
+      ],
+      "mergedCore": {
+        "start": 28800,
+        "end": 37600
+      },
+      "leftTransition": {
+        "lengthFrames": 0,
+        "capFrames": 96,
+        "weightLaw": "linear0to1"
+      },
+      "rightTransition": {
+        "lengthFrames": 0,
+        "capFrames": 96,
+        "weightLaw": "linear1to0"
+      },
+      "bedAnchorStartFrame": 27702,
+      "bedSpanFrames": [
+        27702,
+        36502
+      ],
+      "replacementGainDb": 0,
+      "replacementGainScale": 1,
+      "sharedChannels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "p0-g1",
+      "coreFrames": [
+        {
+          "start": 69600,
+          "end": 74000
+        }
+      ],
+      "mergedCore": {
+        "start": 69600,
+        "end": 74000
+      },
+      "leftTransition": {
+        "lengthFrames": 0,
+        "capFrames": 128,
+        "weightLaw": "linear0to1"
+      },
+      "rightTransition": {
+        "lengthFrames": 0,
+        "capFrames": 128,
+        "weightLaw": "linear1to0"
+      },
+      "bedAnchorStartFrame": 96715,
+      "bedSpanFrames": [
+        96715,
+        101115
+      ],
+      "replacementGainDb": 0,
+      "replacementGainScale": 1,
+      "sharedChannels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "p0-g2",
+      "coreFrames": [
+        {
+          "start": 75200,
+          "end": 78400
+        }
+      ],
+      "mergedCore": {
+        "start": 75200,
+        "end": 78400
+      },
+      "leftTransition": {
+        "lengthFrames": 12,
+        "capFrames": 96,
+        "weightLaw": "linear0to1"
+      },
+      "rightTransition": {
+        "lengthFrames": 1,
+        "capFrames": 96,
+        "weightLaw": "linear1to0"
+      },
+      "bedAnchorStartFrame": 52098,
+      "bedSpanFrames": [
+        52086,
+        55299
+      ],
+      "replacementGainDb": 3,
+      "replacementGainScale": 1.4125375446227544,
+      "sharedChannels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "p0-g3",
+      "coreFrames": [
+        {
+          "start": 92000,
+          "end": 95200
+        }
+      ],
+      "mergedCore": {
+        "start": 92000,
+        "end": 95200
+      },
+      "leftTransition": {
+        "lengthFrames": 0,
+        "capFrames": 96,
+        "weightLaw": "linear0to1"
+      },
+      "rightTransition": {
+        "lengthFrames": 0,
+        "capFrames": 96,
+        "weightLaw": "linear1to0"
+      },
+      "bedAnchorStartFrame": 91997,
+      "bedSpanFrames": [
+        91997,
+        95197
+      ],
+      "replacementGainDb": 0,
+      "replacementGainScale": 1,
+      "sharedChannels": [
+        0,
+        1
+      ]
+    }
+  ],
+  "commonGain": {
+    "db": 4,
+    "scale": 1.5848931924611136,
+    "candidateIndex": 10
+  },
+  "objective": {
+    "coverageFrames": 19613,
+    "pureOriginalFrames": 76387,
+    "totalFrames": 96000,
+    "dialogueDbReadback": -18.9137,
+    "targetMidDb": -18,
+    "targetDistanceDb": 0.9137,
+    "admittedWindows": 30,
+    "configurationsTested": 203490,
+    "budgetExhausted": false,
+    "exhaustive": true,
+    "levelStats": [
+      {
+        "C": 19600,
+        "configs": 1,
+        "candidates": 0
+      },
+      {
+        "C": 19601,
+        "configs": 8,
+        "candidates": 0
+      },
+      {
+        "C": 19602,
+        "configs": 36,
+        "candidates": 0
+      },
+      {
+        "C": 19603,
+        "configs": 120,
+        "candidates": 0
+      },
+      {
+        "C": 19604,
+        "configs": 330,
+        "candidates": 0
+      },
+      {
+        "C": 19605,
+        "configs": 792,
+        "candidates": 0
+      },
+      {
+        "C": 19606,
+        "configs": 1716,
+        "candidates": 0
+      },
+      {
+        "C": 19607,
+        "configs": 3432,
+        "candidates": 0
+      },
+      {
+        "C": 19608,
+        "configs": 6435,
+        "candidates": 0
+      },
+      {
+        "C": 19609,
+        "configs": 11440,
+        "candidates": 0
+      },
+      {
+        "C": 19610,
+        "configs": 19448,
+        "candidates": 0
+      },
+      {
+        "C": 19611,
+        "configs": 31824,
+        "candidates": 0
+      },
+      {
+        "C": 19612,
+        "configs": 50388,
+        "candidates": 0
+      },
+      {
+        "C": 19613,
+        "configs": 77520,
+        "candidates": 1
+      }
+    ]
+  },
+  "verification": {
+    "frames": 96000,
+    "peakCode": 21799,
+    "peakDb": -3.54,
+    "dialogueDb": -18.9137,
+    "targetRange": [
+      -19.5,
+      -16.5
+    ],
+    "admittedWindows": 30,
+    "maxJunctionDeltaCodes": 320,
+    "junctionLimitCodes": 320,
+    "keepFramesChecked": 806
+  },
+  "checks": {
+    "container": {
+      "framesMatch": true,
+      "rateMatch": true,
+      "channelsMatch": true
+    },
+    "peak": {
+      "code": 21799,
+      "frame": 1920,
+      "channel": 0,
+      "dB": -3.5402672715454644,
+      "limitCodes": 29204,
+      "pass": true
+    },
+    "dialogue": {
+      "db": -18.913661762065356
+    },
+    "target": {
+      "admittedWindows": 30,
+      "gateRejected": 0,
+      "pureRejected": 1,
+      "lowDb": -19.5,
+      "highDb": -16.5,
+      "midDb": -18,
+      "readbackDb": -18.9137,
+      "pass": true
+    },
+    "keeps": {
+      "framesOrSamplesChecked": 806,
+      "pass": true,
+      "mismatches": []
+    },
+    "replay": {
+      "pass": true,
+      "mismatches": []
+    },
+    "provenance": {
+      "pass": true,
+      "transitionReferencesDeletedCore": []
+    },
+    "junctions": {
+      "pass": true,
+      "limitCodes": 320,
+      "maxDeltaCodes": 320,
+      "items": [
+        {
+          "group": "p0-g0",
+          "boundaryFrame": 28800,
+          "kind": "hard-left",
+          "deltaLeftCodes": 192,
+          "deltaRightCodes": 315,
+          "limit": 320
+        },
+        {
+          "group": "p0-g0",
+          "boundaryFrame": 37600,
+          "kind": "hard-right",
+          "deltaLeftCodes": 275,
+          "deltaRightCodes": 316,
+          "limit": 320
+        },
+        {
+          "group": "p0-g1",
+          "boundaryFrame": 69600,
+          "kind": "hard-left",
+          "deltaLeftCodes": 294,
+          "deltaRightCodes": 204,
+          "limit": 320
+        },
+        {
+          "group": "p0-g1",
+          "boundaryFrame": 74000,
+          "kind": "hard-right",
+          "deltaLeftCodes": 302,
+          "deltaRightCodes": 304,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75188,
+          "kind": "outer-left",
+          "deltaLeftCodes": 6,
+          "deltaRightCodes": 3,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75200,
+          "kind": "mix-bed-left-inner",
+          "deltaLeftCodes": 30,
+          "deltaRightCodes": 24,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 78400,
+          "kind": "bed-mix-right-inner",
+          "deltaLeftCodes": 17,
+          "deltaRightCodes": 22,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 78401,
+          "kind": "outer-right",
+          "deltaLeftCodes": 213,
+          "deltaRightCodes": 297,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75189,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 285,
+          "deltaRightCodes": 67,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75190,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 293,
+          "deltaRightCodes": 58,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75191,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 307,
+          "deltaRightCodes": 64,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75192,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 54,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75193,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 320,
+          "deltaRightCodes": 56,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75194,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 304,
+          "deltaRightCodes": 69,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75195,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 37,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75196,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 284,
+          "deltaRightCodes": 82,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75197,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 311,
+          "deltaRightCodes": 59,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75198,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 276,
+          "deltaRightCodes": 38,
+          "limit": 320
+        },
+        {
+          "group": "p0-g2",
+          "boundaryFrame": 75199,
+          "kind": "left-ramp-step",
+          "deltaLeftCodes": 285,
+          "deltaRightCodes": 102,
+          "limit": 320
+        },
+        {
+          "group": "p0-g3",
+          "boundaryFrame": 92000,
+          "kind": "hard-left",
+          "deltaLeftCodes": 291,
+          "deltaRightCodes": 244,
+          "limit": 320
+        },
+        {
+          "group": "p0-g3",
+          "boundaryFrame": 95200,
+          "kind": "hard-right",
+          "deltaLeftCodes": 98,
+          "deltaRightCodes": 23,
+          "limit": 320
+        }
+      ]
+    },
+    "stereoShared": {
+      "pass": true,
+      "note": "L/R 使用相同帧号、权重与标量增益"
+    }
+  },
+  "demoFixture": true,
+  "inputs": {
+    "original": {
+      "path": "/workspace/examples/synthetic-task/original.wav",
+      "frames": 96000,
+      "durationSec": 6
+    },
+    "bed": {
+      "path": "/workspace/examples/synthetic-task/bed.wav",
+      "frames": 128000,
+      "durationSec": 8
+    },
+    "marks": {
+      "path": "/workspace/examples/synthetic-task/marks.json"
+    }
+  }
+}
