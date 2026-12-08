@@ -229,6 +229,67 @@
       "consumers": []
     },
     {
+      "id": "dub-order",
+      "paths": [
+        "domain/dub-order.js"
+      ],
+      "responsibility": "解析并校验帧点级配音工单：同步帧点、保护字头、签样窗与互不重叠整周期。",
+      "consumers": [
+        "domain/dub.js"
+      ]
+    },
+    {
+      "id": "dub-plan",
+      "paths": [
+        "domain/dub-plan.js"
+      ],
+      "responsibility": "按相邻同步点分段枚举周期许可操作并以总代价与操作序号序列裁决。",
+      "consumers": [
+        "domain/dub.js"
+      ]
+    },
+    {
+      "id": "dub-assemble",
+      "paths": [
+        "domain/dub-assemble.js"
+      ],
+      "responsibility": "各路同剪成片，维护成片帧到源帧映射、新接合与量化码差限检查。",
+      "consumers": [
+        "domain/dub.js"
+      ]
+    },
+    {
+      "id": "dub-sign",
+      "paths": [
+        "domain/dub-sign.js"
+      ],
+      "responsibility": "签样窗以原完整样帧单独过门，搬移后紧邻仍各自判定，只测有效窗。",
+      "consumers": [
+        "domain/dub.js"
+      ]
+    },
+    {
+      "id": "dub-demo",
+      "paths": [
+        "domain/dub-demo.js"
+      ],
+      "responsibility": "提供帧点级配音工单示例。",
+      "consumers": [
+        "main.js",
+        "tools/dub-workflow.js"
+      ]
+    },
+    {
+      "id": "dub",
+      "paths": [
+        "domain/dub.js"
+      ],
+      "responsibility": "配音编辑总流程：先按硬约束与最小代价成片，再用现有门限目标峰限校准，无解标冲突。",
+      "consumers": [
+        "ui/dub.js"
+      ]
+    },
+    {
       "id": "ui-elements",
       "paths": [
         "ui/elements.js"
@@ -314,6 +375,16 @@
         "ui/traces.js"
       ],
       "responsibility": "提供 traces 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-dub",
+      "paths": [
+        "ui/dub.js"
+      ],
+      "responsibility": "提供工单解析、配音结果阅读与配音成片、量测下载。",
       "consumers": [
         "main.js"
       ]
@@ -496,6 +567,26 @@
       "success": "末尾样本不全时拒绝文件。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- truncated"
+    },
+    {
+      "id": "dubbing",
+      "name": "帧点级配音编辑",
+      "entry": "main.js",
+      "module_ids": [
+        "dub",
+        "dub-order",
+        "dub-plan",
+        "dub-assemble",
+        "dub-sign"
+      ],
+      "steps": [
+        "在相邻同步点之间按许可与代价枚举保留、删除、尾部复制，各路同剪。",
+        "签样窗原完整样帧单独过门，新接合逐路守量化码差限，先最小化总代价再按操作序号裁决。",
+        "按原码及次序成片后用现有门限、目标、峰限校准；无解保留旧件并标冲突。"
+      ],
+      "success": "最小代价方案满足全部硬约束，试听与下载取同份成片。",
+      "failure": "无可行方案时保留旧件并标出冲突点、窗或接合。",
+      "verification": "npm run check:dub"
     }
   ],
   "complexity": {

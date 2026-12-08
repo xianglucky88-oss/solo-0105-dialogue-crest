@@ -48,5 +48,11 @@
       "workflow_id": "truncated",
       "command": "npm run check -- truncated"
     }
+  ],
+  "dubbing_workflow_checks": [
+    {
+      "workflow_id": "dubbing",
+      "command": "npm run check:dub"
+    }
   ]
 }
